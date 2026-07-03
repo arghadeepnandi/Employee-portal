@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Averixis Solutions - Employee Portal</title>
+  <meta name="description" content="Averixis Solutions Employee Management Portal - Registration, Attendance, Performance Tracking & Admin Console">
+
+  <!-- FontAwesome for Premium Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Google Fonts: Cinzel, Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Chart.js for Premium Dashboard Analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- External CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Background Decorative Glowing Mesh -->
+  <div class="mesh-bg">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Global Header Navigation -->
+  <header>
+    <div class="header-container">
+      <div class="logo" onclick="showView('landing-view')">
+        <svg class="logo-svg" viewBox="0 0 120 90" width="38" height="30" fill="url(#logo-gold-grad)">
+          <defs>
+            <linearGradient id="logo-gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F5C542" />
+              <stop offset="50%" stop-color="#D4A843" />
+              <stop offset="100%" stop-color="#B8860B" />
+            </linearGradient>
+          </defs>
+          <!-- Top wave cap (crescent-like leaf shape) -->
+          <path d="M 30,28 C 45,13 75,12 92,22 C 78,26 48,26 30,28 Z" />
+          <!-- Tassel thread & capsule -->
+          <line x1="77" y1="23" x2="77" y2="35" stroke="url(#logo-gold-grad)" stroke-width="1.5" />
+          <rect x="76" y="32" width="2" height="6" rx="1" />
+          <!-- Outer 'A' Frame (Chevron with flat top & feet) -->
+          <path d="M 49,31 L 27,75 H 44 L 60,43 L 76,75 H 93 L 71,31 Z" />
+          <!-- Inner A / Chevron (Nested smaller chevron) -->
+          <path d="M 57,54 L 49,75 H 55 L 60,64 L 65,75 H 71 L 63,54 Z" />
+        </svg>
+        <span>AVERIXIS <small>SOLUTIONS</small></span>
+      </div>
+      <nav id="main-nav">
+        <button class="nav-btn" onclick="showView('landing-view')"><i class="fa-solid fa-house"></i> Home</button>
+        <button class="nav-btn" onclick="showView('employee-login-view')"><i class="fa-solid fa-user-tie"></i> Employee
+          Login</button>
+        <button class="nav-btn" onclick="showView('register-view')"><i class="fa-solid fa-user-plus"></i>
+          Registration</button>
+        <button class="nav-btn" onclick="showView('admin-login-view')"><i class="fa-solid fa-user-shield"></i> Admin
+          Portal</button>
+      </nav>
+      <div class="user-status-badge hidden" id="header-user-badge">
+        <span id="header-user-name">Employee Name</span>
+        <button class="logout-btn" onclick="logout()"><i class="fa-solid fa-sign-out-alt"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <!-- 1. LANDING VIEW -->
+    <section id="landing-view" class="view active">
+      <div class="hero-section">
+        <h1 class="brand-heading">AVERIXIS <span class="text-gradient">SOLUTIONS</span></h1>
+        <p class="hero-subtitle">Secure Employee Gateway & System Console</p>
+
+        <!-- Secure Access Disclaimer Banner -->
+        <div class="security-banner">
+          <div class="security-icon-wrapper">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div class="security-text">
+            <strong>SECURE COMPLIANCE NOTICE & GATEWAY DISCLOSURE</strong>
+            <p>This is a restricted enterprise communication portal. Authorized access only. Daily log-in sessions require GPS verification, local IP mapping, and visual identity match confirmation. All actions are logged under active information security protocols.</p>
+          </div>
+        </div>
+
+        <div class="portal-cards">
+          <!-- Card 1: Employee Registration -->
+          <div class="portal-card" onclick="showView('register-view')">
+            <div class="card-icon"><i class="fa-solid fa-id-card-clip"></i></div>
+            <h3>Staff Registration</h3>
+            <p>Initiate standard onboarding. Submit verified credentials, identity documents, parent information, and capture validation selfie.</p>
+            <span class="card-link">Register Profile <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+
+          <!-- Card 2: Employee Dashboard -->
+          <div class="portal-card" onclick="showView('employee-login-view')">
+            <div class="card-icon"><i class="fa-solid fa-user-gear"></i></div>
+            <h3>Employee Desk</h3>
+            <p>Access personal workstation workspace. Verify daily attendance logs, view targets, track student checkouts, and reset security credentials.</p>
+            <span class="card-link">Open Workspace <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+
+          <!-- Card 3: Admin Console -->
+          <div class="portal-card" onclick="showView('admin-login-view')">
+            <div class="card-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3>Admin Desk</h3>
+            <p>Root system oversight. Review onboarding documentation uploads, verify applicant identities, allocate target plans, and track revenues.</p>
+            <span class="card-link">Unlock Console <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 2. REGISTRATION VIEW (MULTI-STEP) -->
+    <section id="register-view" class="view">
+      <div class="card glass-card form-wizard-container">
+        <h2>Employee Registration</h2>
+        <p class="subtitle">Complete the 5-step application to register on our internal database.</p>
+
+        <!-- Progress Indicator -->
+        <div class="step-progress">
+          <div class="progress-bar-container">
+            <div class="progress-bar-fill" id="register-progress-bar" style="width: 20%;"></div>
+          </div>
+          <div class="step-nodes">
+            <div class="step-node active" data-step="1">1<span class="node-label">Personal</span></div>
+            <div class="step-node" data-step="2">2<span class="node-label">Security</span></div>
+            <div class="step-node" data-step="3">3<span class="node-label">Documents</span></div>
+            <div class="step-node" data-step="4">4<span class="node-label">Job</span></div>
+            <div class="step-node" data-step="5">5<span class="node-label">Consent</span></div>
+          </div>
+        </div>
+
+        <form id="register-form" onsubmit="handleRegistration(event)">
+          <!-- STEP 1: PERSONAL INFORMATION -->
+          <div class="form-step active" id="form-step-1">
+            <h3 class="section-title"><i class="fa-solid fa-user"></i> 1. Personal Information</h3>
+            <div class="grid-2">
+              <div class="input-group">
+                <label for="reg-name">Full Name <span class="required">*</span></label>
+                <input type="text" id="reg-name" required placeholder="Enter full legal name">
+              </div>
+              <div class="input-group">
+                <label for="reg-gender">Gender <span class="required">*</span></label>
+                <select id="reg-gender" required>
+                  <option value="" disabled selected>Select Gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label for="reg-dob">Date of Birth <span class="required">*</span></label>
+                <input type="date" id="reg-dob" required>
+              </div>
+              <div class="input-group">
+                <label for="reg-email">Email Address <span class="required">*</span></label>
+                <input type="email" id="reg-email" required placeholder="name@company.com">
+              </div>
+
+              <!-- Mobile Number with OTP -->
+              <div class="input-group">
+                <label for="reg-mobile">Mobile Number <span class="required">*</span></label>
+                <input type="tel" id="reg-mobile" required pattern="[0-9]{10}" placeholder="10-digit number">
+                <div class="otp-row" id="otp-mobile-row">
+                  <button type="button" class="btn-otp generate" id="btn-otp-mobile" onclick="generateOTP('mobile')">
+                    <i class="fa-solid fa-paper-plane"></i> Send OTP
+                  </button>
+                  <input type="text" id="otp-mobile-input" class="hidden" maxlength="6" placeholder="______">
+                  <button type="button" class="btn-otp generate hidden" id="btn-verify-mobile" onclick="verifyOTP('mobile')">
+                    <i class="fa-solid fa-check"></i> Verify
+                  </button>
+                  <span class="otp-timer hidden" id="otp-mobile-timer"></span>
+                  <span class="otp-verified-badge hidden" id="otp-mobile-verified">
+                    <i class="fa-solid fa-circle-check"></i> Verified
+                  </span>
+                </div>
+              </div>
+
+              <!-- Guardian Mobile Number with OTP -->
+              <div class="input-group">
+                <label for="reg-guardian">Guardian Mobile Number <span class="required">*</span></label>
+                <input type="tel" id="reg-guardian" required pattern="[0-9]{10}" placeholder="Guardian contact number">
+                <div class="otp-row" id="otp-guardian-row">
+                  <button type="button" class="btn-otp generate" id="btn-otp-guardian" onclick="generateOTP('guardian')">
+                    <i class="fa-solid fa-paper-plane"></i> Send OTP
+                  </button>
+                  <input type="text" id="otp-guardian-input" class="hidden" maxlength="6" placeholder="______">
+                  <button type="button" class="btn-otp generate hidden" id="btn-verify-guardian" onclick="verifyOTP('guardian')">
+                    <i class="fa-solid fa-check"></i> Verify
+                  </button>
+                  <span class="otp-timer hidden" id="otp-guardian-timer"></span>
+                  <span class="otp-verified-badge hidden" id="otp-guardian-verified">
+                    <i class="fa-solid fa-circle-check"></i> Verified
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 2: ACCOUNT SECURITY & PHOTO -->
+          <div class="form-step" id="form-step-2">
+            <h3 class="section-title"><i class="fa-solid fa-lock"></i> 2. Account Security & Verification Photo</h3>
+
+            <div class="grid-2">
+              <div class="input-group">
+                <label for="reg-password">Create Password <span class="required">*</span></label>
+                <input type="password" id="reg-password" required minlength="6" placeholder="Choose secure password">
+              </div>
+              <div class="input-group">
+                <label for="reg-confirm-password">Confirm Password <span class="required">*</span></label>
+                <input type="password" id="reg-confirm-password" required minlength="6" placeholder="Re-enter password">
+              </div>
+            </div>
+
+            <div class="photo-capture-section">
+              <label>Face Identification Photo <span class="required">*</span></label>
+              <p class="help-text">Capture a live photo using your camera or upload a clear frontal portrait.</p>
+
+              <div class="photo-methods">
+                <div class="camera-panel">
+                  <div class="camera-stream-wrapper">
+                    <video id="reg-camera-stream" autoplay playsinline muted class="camera-preview hidden"></video>
+                    <canvas id="reg-photo-canvas" class="camera-canvas hidden"></canvas>
+                    <div id="camera-placeholder" class="camera-placeholder">
+                      <i class="fa-solid fa-camera"></i>
+                      <span>Camera Off</span>
+                    </div>
+                    <img id="captured-preview" class="captured-preview hidden" alt="Captured Selfie">
+                  </div>
+
+                  <div class="camera-controls">
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="startRegistrationCamera()">
+                      <i class="fa-solid fa-video"></i> Start Camera
+                    </button>
+                    <button type="button" class="btn btn-primary btn-sm hidden" id="btn-capture-selfie"
+                      onclick="captureRegistrationSelfie()">
+                      <i class="fa-solid fa-circle-dot"></i> Capture
+                    </button>
+                  </div>
+                </div>
+
+                <div class="divider-text">OR</div>
+
+                <div class="upload-panel">
+                  <div class="file-upload-box">
+                    <input type="file" id="reg-photo-upload" accept="image/*" onchange="previewUploadedPhoto(this)">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <span>Drag or click to upload selfie</span>
+                    <p class="file-name-display" id="upload-file-name"></p>
+                  </div>
+                </div>
+              </div>
+              <!-- Hidden input holding photo base64 -->
+              <input type="hidden" id="reg-selfie-data" required>
+            </div>
+          </div>
+
+          <!-- STEP 3: DOCUMENT UPLOAD -->
+          <div class="form-step" id="form-step-3">
+            <h3 class="section-title"><i class="fa-solid fa-file-shield"></i> 3. Identity Verification & Documents</h3>
+            <p class="help-text">Please upload clear scan/photo of the following documents. PNG, JPG or PDF format
+              accepted.</p>
+
+            <div class="grid-2">
+              <div class="input-group">
+                <label>Employee Aadhaar Card <span class="required">*</span></label>
+                <div class="doc-upload-btn">
+                  <input type="file" id="doc-aadhaar" accept="image/*,.pdf" required
+                    onchange="handleDocUpload(this, 'aadhaar')">
+                  <span id="lbl-doc-aadhaar"><i class="fa-solid fa-file-arrow-up"></i> Choose File</span>
+                </div>
+              </div>
+
+              <div class="input-group">
+                <label>Class 10th Marksheet <span class="required">*</span></label>
+                <div class="doc-upload-btn">
+                  <input type="file" id="doc-class10" accept="image/*,.pdf" required
+                    onchange="handleDocUpload(this, 'class10')">
+                  <span id="lbl-doc-class10"><i class="fa-solid fa-file-arrow-up"></i> Choose File</span>
+                </div>
+              </div>
+
+              <div class="input-group">
+                <label>Class 12th Marksheet <span class="required">*</span></label>
+                <div class="doc-upload-btn">
+                  <input type="file" id="doc-class12" accept="image/*,.pdf" required
+                    onchange="handleDocUpload(this, 'class12')">
+                  <span id="lbl-doc-class12"><i class="fa-solid fa-file-arrow-up"></i> Choose File</span>
+                </div>
+              </div>
+
+              <div class="input-group">
+                <label>Graduation Marksheet <span class="required">*</span></label>
+                <div class="doc-upload-btn">
+                  <input type="file" id="doc-grad" accept="image/*,.pdf" required
+                    onchange="handleDocUpload(this, 'grad')">
+                  <span id="lbl-doc-grad"><i class="fa-solid fa-file-arrow-up"></i> Choose File</span>
+                </div>
+              </div>
+
+              <div class="input-group">
+                <label>Guardian Aadhaar Card (Father) <span class="required">*</span></label>
+                <div class="doc-upload-btn">
+                  <input type="file" id="doc-father-aadhaar" accept="image/*,.pdf" required
+                    onchange="handleDocUpload(this, 'father-aadhaar')">
+                  <span id="lbl-doc-father-aadhaar"><i class="fa-solid fa-file-arrow-up"></i> Choose File</span>
+                </div>
+              </div>
+
+              <div class="input-group">
+                <label>Guardian Aadhaar Card (Mother) <span class="required">*</span></label>
+                <div class="doc-upload-btn">
+                  <input type="file" id="doc-mother-aadhaar" accept="image/*,.pdf" required
+                    onchange="handleDocUpload(this, 'mother-aadhaar')">
+                  <span id="lbl-doc-mother-aadhaar"><i class="fa-solid fa-file-arrow-up"></i> Choose File</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 4: EMPLOYEE DETAILS -->
+          <div class="form-step" id="form-step-4">
+            <h3 class="section-title"><i class="fa-solid fa-briefcase"></i> 4. Employee Information</h3>
+            <div class="grid-2">
+              <div class="input-group">
+                <label for="reg-department">Department <span class="required">*</span></label>
+                <select id="reg-department" required>
+                  <option value="" disabled selected>Select Department</option>
+                  <option value="Sales">Sales & Admissions</option>
+                  <option value="Tech">Technology & Development</option>
+                  <option value="Operations">Operations</option>
+                  <option value="HR">Human Resources</option>
+                  <option value="Marketing">Marketing</option>
+                </select>
+              </div>
+
+              <div class="input-group">
+                <label for="reg-designation">Designation <span class="required">*</span></label>
+                <input type="text" id="reg-designation" required placeholder="e.g. Sales Executive, Frontend Dev">
+              </div>
+
+              <div class="input-group">
+                <label for="reg-exec-code">Executive Code (For Razorpay Sync) <span class="required">*</span></label>
+                <input type="text" id="reg-exec-code" required placeholder="e.g. AVX-101" pattern="[A-Za-z0-9-]{3,10}">
+                <p class="help-text">Unique code linked to customer checkouts.</p>
+              </div>
+
+              <div class="input-group">
+                <label for="reg-workmode">Work Mode <span class="required">*</span></label>
+                <select id="reg-workmode" required>
+                  <option value="" disabled selected>Select Work Mode</option>
+                  <option value="Office">Office (In-Person)</option>
+                  <option value="WFH">Work From Home (WFH)</option>
+                  <option value="Hybrid">Hybrid</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 5: DECLARATIONS -->
+          <div class="form-step" id="form-step-5">
+            <h3 class="section-title"><i class="fa-solid fa-signature"></i> 5. Employee Declaration</h3>
+
+            <div class="declarations-wrapper">
+              <div class="declaration-item">
+                <input type="checkbox" id="dec-1" required>
+                <label for="dec-1">All information submitted in this registration is true and correct to the best of my
+                  knowledge.</label>
+              </div>
+              <div class="declaration-item">
+                <input type="checkbox" id="dec-2" required>
+                <label for="dec-2">All uploaded identity documents, academic marksheets, and parent Aadhaar files are
+                  genuine and unaltered.</label>
+              </div>
+              <div class="declaration-item">
+                <input type="checkbox" id="dec-3" required>
+                <label for="dec-3">I understand that Averixis Solutions may verify these education and identity
+                  documents independently.</label>
+              </div>
+              <div class="declaration-item">
+                <input type="checkbox" id="dec-4" required>
+                <label for="dec-4">I agree to the company's daily check-in policies, which include IP tracking, GPS
+                  verification, and photo verification.</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Wizard Navigation Controls -->
+          <div class="wizard-buttons">
+            <button type="button" class="btn btn-secondary" id="btn-prev" onclick="changeStep(-1)" disabled>
+              <i class="fa-solid fa-angle-left"></i> Back
+            </button>
+            <button type="button" class="btn btn-primary" id="btn-next" onclick="changeStep(1)">
+              Next <i class="fa-solid fa-angle-right"></i>
+            </button>
+            <button type="submit" class="btn btn-success hidden" id="btn-submit">
+              <i class="fa-solid fa-circle-check"></i> Submit Application
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 3. EMPLOYEE LOGIN VIEW -->
+    <section id="employee-login-view" class="view">
+      <div class="card glass-card login-card">
+        <div class="login-header">
+          <i class="fa-solid fa-circle-user login-avatar-icon"></i>
+          <h2>Employee Sign In</h2>
+          <p class="subtitle">Enter your employee credentials to access your workspace.</p>
+        </div>
+
+        <form onsubmit="handleEmployeeLogin(event)">
+          <div class="input-group">
+            <label for="emp-login-id">Employee ID</label>
+            <div class="input-icon-wrapper">
+              <i class="fa-solid fa-id-badge field-icon"></i>
+              <input type="text" id="emp-login-id" required placeholder="e.g. EMP-101">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="emp-login-pass">Password</label>
+            <div class="input-icon-wrapper">
+              <i class="fa-solid fa-lock field-icon"></i>
+              <input type="password" id="emp-login-pass" required placeholder="••••••••">
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">
+            <i class="fa-solid fa-arrow-right-to-bracket"></i> Login to Dashboard
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 4. EMPLOYEE DASHBOARD VIEW -->
+    <section id="employee-dashboard-view" class="view">
+      <div class="dashboard-grid">
+
+        <!-- Sidebar Navigation within Dashboard -->
+        <aside class="dashboard-sidebar glass-card">
+          <div class="employee-card-summary">
+            <img id="dashboard-emp-photo" src="https://via.placeholder.com/100" class="emp-profile-img" alt="Profile">
+            <h3 id="dashboard-emp-name">Employee Name</h3>
+            <span id="dashboard-emp-designation" class="badge-role">Designation</span>
+            <div class="code-badge">Code: <strong id="dashboard-emp-code">AVX-XXX</strong></div>
+          </div>
+          <hr class="divider">
+          <nav class="sidebar-menu">
+            <button class="menu-btn active" id="menu-btn-profile" onclick="switchDashboardTab('profile')">
+              <i class="fa-solid fa-circle-user"></i> My Profile & settings
+            </button>
+            <button class="menu-btn" id="menu-btn-attendance" onclick="switchDashboardTab('attendance')">
+              <i class="fa-solid fa-location-dot"></i> Mark Attendance
+            </button>
+            <button class="menu-btn" id="menu-btn-targets" onclick="switchDashboardTab('targets')">
+              <i class="fa-solid fa-bullseye"></i> Assigned Targets
+            </button>
+          </nav>
+        </aside>
+
+        <!-- Dynamic Content Workspace for Employee -->
+        <div class="dashboard-content">
+
+          <!-- TAB: PROFILE & SECURITY -->
+          <div id="emp-tab-profile" class="dashboard-tab-content active">
+            <div class="card glass-card">
+              <h2>My Profile</h2>
+              <p class="subtitle">Your official registration details and profile controls.</p>
+
+              <div class="profile-details-grid">
+                <div class="detail-item"><strong>Full Name:</strong> <span id="prof-name">-</span></div>
+                <div class="detail-item"><strong>Employee ID:</strong> <span id="prof-id">-</span></div>
+                <div class="detail-item"><strong>Email:</strong> <span id="prof-email">-</span></div>
+                <div class="detail-item"><strong>Mobile:</strong> <span id="prof-mobile">-</span></div>
+                <div class="detail-item"><strong>Department:</strong> <span id="prof-dept">-</span></div>
+                <div class="detail-item"><strong>Designation:</strong> <span id="prof-desig">-</span></div>
+                <div class="detail-item"><strong>Executive Code:</strong> <span id="prof-code">-</span></div>
+                <div class="detail-item"><strong>Work Mode:</strong> <span id="prof-mode"
+                    class="badge-workmode">-</span></div>
+                <div class="detail-item"><strong>Guardian Mobile:</strong> <span id="prof-guardian">-</span></div>
+                <div class="detail-item"><strong>Date of Birth:</strong> <span id="prof-dob">-</span></div>
+                <div class="detail-item"><strong>Verification Status:</strong> <span id="prof-status"
+                    class="badge-status">-</span></div>
+              </div>
+
+              <!-- Password Management Section -->
+              <div class="security-card">
+                <h3><i class="fa-solid fa-shield-halved"></i> Security: Change Password</h3>
+                <form onsubmit="handleEmpPasswordChange(event)" class="grid-2 password-form">
+                  <div class="input-group">
+                    <label for="emp-pass-new">New Password</label>
+                    <input type="password" id="emp-pass-new" required minlength="6" placeholder="At least 6 characters">
+                  </div>
+                  <div class="input-group">
+                    <label for="emp-pass-confirm">Confirm Password</label>
+                    <input type="password" id="emp-pass-confirm" required minlength="6" placeholder="Re-type password">
+                  </div>
+                  <div class="grid-span-2">
+                    <button type="submit" class="btn btn-secondary">
+                      <i class="fa-solid fa-key"></i> Update Password
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB: MARK ATTENDANCE -->
+          <div id="emp-tab-attendance" class="dashboard-tab-content">
+            <div class="card glass-card">
+              <h2>Biometric Attendance Log</h2>
+              <p class="subtitle">Complete the verification checks to log your attendance for today.</p>
+
+              <div class="attendance-steps-container">
+
+                <!-- STEP A: Login Check -->
+                <div class="attendance-step-block completed">
+                  <div class="status-indicator"><i class="fa-solid fa-circle-check"></i></div>
+                  <div class="block-info">
+                    <h4>1. Credentials Session</h4>
+                    <p>Employee session verified securely.</p>
+                  </div>
+                </div>
+
+                <!-- STEP B: IP Verification -->
+                <div class="attendance-step-block" id="att-block-ip">
+                  <div class="status-indicator" id="att-indicator-ip"><i class="fa-solid fa-circle-notch fa-spin"></i>
+                  </div>
+                  <div class="block-info">
+                    <h4>2. Network IP Check</h4>
+                    <p id="att-ip-details">Locating system network gateway...</p>
+                  </div>
+                </div>
+
+                <!-- STEP C: GPS Capture -->
+                <div class="attendance-step-block" id="att-block-gps">
+                  <div class="status-indicator" id="att-indicator-gps"><i class="fa-solid fa-clock"></i></div>
+                  <div class="block-info">
+                    <h4>3. Geographic GPS coordinates</h4>
+                    <p id="att-gps-details">Awaiting location signal permission...</p>
+                    <button type="button" class="btn btn-secondary btn-xs mt-2" onclick="captureGPS()">
+                      <i class="fa-solid fa-location-crosshairs"></i> Get GPS Location
+                    </button>
+                  </div>
+                </div>
+
+                <!-- STEP D: Photo Capture -->
+                <div class="attendance-step-block" id="att-block-photo">
+                  <div class="status-indicator" id="att-indicator-photo"><i class="fa-solid fa-clock"></i></div>
+                  <div class="block-info">
+                    <h4>4. Live Selfie Verification</h4>
+                    <p>Provide a photo validation before submitting.</p>
+
+                    <div class="camera-stream-wrapper attendance-cam-wrapper">
+                      <video id="att-camera-stream" autoplay playsinline muted class="camera-preview hidden"></video>
+                      <canvas id="att-photo-canvas" class="camera-canvas hidden"></canvas>
+                      <div id="att-camera-placeholder" class="camera-placeholder">
+                        <i class="fa-solid fa-circle-user"></i>
+                        <span>Webcam feed</span>
+                      </div>
+                      <img id="att-captured-preview" class="captured-preview hidden" alt="Selfie Verification">
+                    </div>
+
+                    <div class="camera-controls mt-2">
+                      <button type="button" class="btn btn-secondary btn-sm" onclick="startAttendanceCamera()">
+                        <i class="fa-solid fa-video"></i> Start Camera
+                      </button>
+                      <button type="button" class="btn btn-primary btn-sm hidden" id="btn-att-capture"
+                        onclick="captureAttendanceSelfie()">
+                        <i class="fa-solid fa-camera"></i> Capture Verification
+                      </button>
+                      <div class="doc-upload-btn btn-sm" style="display:inline-block; width:auto; vertical-align: middle; margin-left: 8px;">
+                        <input type="file" id="att-photo-upload" accept="image/*" onchange="uploadAttendancePhoto(this)">
+                        <span id="lbl-att-upload" style="padding: 8px 16px; font-size: 0.82rem; border-radius: 8px; background: rgba(212,168,67,0.05); border: 1px solid var(--border-glass);"><i class="fa-solid fa-upload"></i> Upload Photo</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Submit Button -->
+              <div class="attendance-submission-box mt-4">
+                <!-- Hidden inputs -->
+                <input type="hidden" id="att-ip-val">
+                <input type="hidden" id="att-lat-val">
+                <input type="hidden" id="att-lng-val">
+                <input type="hidden" id="att-photo-val">
+
+                <button type="button" class="btn btn-success btn-lg btn-block" id="btn-submit-attendance"
+                  onclick="submitAttendance()" disabled>
+                  <i class="fa-solid fa-cloud-arrow-up"></i> Submit Daily Attendance
+                </button>
+              </div>
+
+              <!-- Attendance History log for the logged-in user -->
+              <div class="attendance-history-table mt-4">
+                <h3>My Attendance History</h3>
+                <div class="table-responsive">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Date & Time</th>
+                        <th>IP Address</th>
+                        <th>Location Coordinates</th>
+                        <th>Selfie Verification</th>
+                      </tr>
+                    </thead>
+                    <tbody id="my-attendance-log-body">
+                      <!-- Filled dynamically -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB: ASSIGNED TARGETS -->
+          <div id="emp-tab-targets" class="dashboard-tab-content">
+            <div class="card glass-card">
+              <h2>My Targets & Performance</h2>
+              <p class="subtitle">Live updates on revenue goals and target performance credits.</p>
+
+              <div class="metrics-grid mb-4">
+                <div class="metric-card bg-gold">
+                  <span class="m-title">Assigned Goal</span>
+                  <span class="m-val" id="my-total-targets">0</span>
+                  <span class="m-desc">Credits required</span>
+                </div>
+                <div class="metric-card bg-emerald">
+                  <span class="m-title">Achieved Targets</span>
+                  <span class="m-val" id="my-achieved-targets">0</span>
+                  <span class="m-desc">Sales credited</span>
+                </div>
+                <div class="metric-card bg-rose">
+                  <span class="m-title">Pending Targets</span>
+                  <span class="m-val" id="my-pending-targets">0</span>
+                  <span class="m-desc">Remaining this month</span>
+                </div>
+              </div>
+
+              <!-- Progress Bar -->
+              <div class="progress-box glass-card p-3 mb-4">
+                <div class="progress-header">
+                  <span>Target Progress Completion</span>
+                  <span id="target-progress-percentage">0%</span>
+                </div>
+                <div class="progress-bar-container large">
+                  <div class="progress-bar-fill" id="target-progress-bar-fill" style="width: 0%;"></div>
+                </div>
+              </div>
+
+              <!-- Achieved Target List -->
+              <h3>Payment Credits History</h3>
+              <p class="help-text">Individual transactions processed using your executive code.</p>
+              <div class="table-responsive">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Student Name</th>
+                      <th>Course</th>
+                      <th>Amount Paid</th>
+                      <th>Transaction ID</th>
+                    </tr>
+                  </thead>
+                  <tbody id="my-credits-log-body">
+                    <!-- Filled dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ADMIN LOGIN VIEW -->
+    <section id="admin-login-view" class="view">
+      <div class="card glass-card login-card">
+        <div class="login-header">
+          <i class="fa-solid fa-user-shield login-avatar-icon text-gradient"></i>
+          <h2>Admin Console Access</h2>
+          <p class="subtitle">Authorized administration credentials required.</p>
+        </div>
+
+        <form onsubmit="handleAdminLogin(event)">
+          <div class="input-group">
+            <label for="admin-username">Admin Username</label>
+            <div class="input-icon-wrapper">
+              <i class="fa-solid fa-user field-icon"></i>
+              <input type="text" id="admin-username" required placeholder="e.g. admin">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="admin-password">Admin Password</label>
+            <div class="input-icon-wrapper">
+              <i class="fa-solid fa-lock field-icon"></i>
+              <input type="password" id="admin-password" required placeholder="••••••••">
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">
+            <i class="fa-solid fa-shield"></i> Unlock Console
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 6. ADMIN DASHBOARD VIEW -->
+    <section id="admin-dashboard-view" class="view">
+      <div class="dashboard-grid">
+
+        <!-- Sidebar Navigation within Admin Dashboard -->
+        <aside class="dashboard-sidebar glass-card">
+          <div class="employee-card-summary">
+            <div class="admin-avatar-bubble">
+              <i class="fa-solid fa-fingerprint"></i>
+            </div>
+            <h3>System Administrator</h3>
+            <span class="badge-role bg-purple">ROOT ACCESS</span>
+          </div>
+          <hr class="divider">
+          <nav class="sidebar-menu">
+            <button class="menu-btn active" id="admin-menu-overview" onclick="switchAdminTab('overview')">
+              <i class="fa-solid fa-chart-line"></i> Dashboard & Analytics
+            </button>
+            <button class="menu-btn" id="admin-menu-registrations" onclick="switchAdminTab('registrations')">
+              <i class="fa-solid fa-user-check"></i> Document Approvals
+              <span class="badge-alert hidden" id="pending-reg-badge">0</span>
+            </button>
+            <button class="menu-btn" id="admin-menu-employees" onclick="switchAdminTab('employees')">
+              <i class="fa-solid fa-users"></i> Employee Database
+            </button>
+            <button class="menu-btn" id="admin-menu-awards" onclick="switchAdminTab('awards')">
+              <i class="fa-solid fa-trophy"></i> Awards & Recognition
+            </button>
+            <button class="menu-btn" id="admin-menu-payments" onclick="switchAdminTab('payments')">
+              <i class="fa-solid fa-credit-card"></i> Razorpay Simulator
+            </button>
+          </nav>
+        </aside>
+
+        <!-- Dynamic Content Workspace for Admin -->
+        <div class="dashboard-content">
+
+          <!-- TAB 1: OVERVIEW & ANALYTICS -->
+          <div id="admin-tab-overview" class="admin-tab-content active">
+            <div class="card glass-card">
+              <h2>Dashboard & Performance Track</h2>
+              <p class="subtitle">Real-time revenue monitoring and general statistics.</p>
+
+              <div class="metrics-grid mb-4">
+                <div class="metric-card bg-gold">
+                  <span class="m-title">Total Active Employees</span>
+                  <span class="m-val" id="adm-count-employees">0</span>
+                  <span class="m-desc">Verified onboard staff</span>
+                </div>
+                <div class="metric-card bg-purple">
+                  <span class="m-title">Total Revenue (INR)</span>
+                  <span class="m-val" id="adm-total-revenue">₹0</span>
+                  <span class="m-desc">Total processed payments</span>
+                </div>
+                <div class="metric-card bg-rose">
+                  <span class="m-title">Pending Onboardings</span>
+                  <span class="m-val" id="adm-pending-onboarding">0</span>
+                  <span class="m-desc">Awaiting identity check</span>
+                </div>
+              </div>
+
+              <!-- Revenue Charts & Reports -->
+              <div class="grid-2">
+                <div class="chart-wrapper glass-card p-3">
+                  <h3>Monthly Revenue Chart</h3>
+                  <div class="chart-container">
+                    <canvas id="revenueChart"></canvas>
+                  </div>
+                </div>
+
+                <div class="report-generator-box glass-card p-3">
+                  <h3>Generate Financial Report</h3>
+                  <p class="help-text">Compile system transactions into monthly summary metrics.</p>
+
+                  <div class="input-group">
+                    <label for="report-month">Select Target Month</label>
+                    <select id="report-month" class="form-control">
+                      <option value="all">All Months (Overall)</option>
+                      <option value="2026-07" selected>July 2026</option>
+                      <option value="2026-06">June 2026</option>
+                      <option value="2026-05">May 2026</option>
+                      <option value="2026-04">April 2026</option>
+                    </select>
+                  </div>
+
+                  <button class="btn btn-primary mt-2" onclick="generateRevenueReport()">
+                    <i class="fa-solid fa-file-invoice-dollar"></i> Generate & View Report
+                  </button>
+
+                  <div id="report-output-box" class="report-output mt-3 hidden">
+                    <div class="report-header-preview">
+                      <strong id="rep-out-title">Monthly Report - July 2026</strong>
+                      <span id="rep-out-time">Generated Just Now</span>
+                    </div>
+                    <div class="report-details mt-2">
+                      <div class="rep-row"><span>Total Transactions:</span> <strong id="rep-out-tx-count">0</strong>
+                      </div>
+                      <div class="rep-row"><span>Gross Earnings:</span> <strong id="rep-out-revenue">₹0</strong></div>
+                      <div class="rep-row"><span>Top Executive:</span> <strong id="rep-out-top-exec">-</strong></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: REGISTRATION APPROVALS (DOCUMENT MANAGER) -->
+          <div id="admin-tab-registrations" class="admin-tab-content">
+            <div class="card glass-card">
+              <h2>Application Manager</h2>
+              <p class="subtitle">Review personal files, check selfie validation, and approve or reject uploaded
+                documents.</p>
+
+              <!-- Tab pills for Pending / All History -->
+              <div class="tab-buttons-row mt-3">
+                <button class="tab-pill active" id="reg-tab-pending" onclick="switchRegTab('pending')">
+                  <i class="fa-solid fa-clock"></i> Pending Applications
+                </button>
+                <button class="tab-pill" id="reg-tab-history" onclick="switchRegTab('history')">
+                  <i class="fa-solid fa-history"></i> Processed History
+                </button>
+              </div>
+
+              <!-- Pending Registrations Table -->
+              <div id="pending-reg-section">
+                <div class="table-responsive" id="pending-reg-table-wrapper">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Applicant</th>
+                        <th>Department & Role</th>
+                        <th>Executive Code</th>
+                        <th>Selfie</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="pending-reg-list-body">
+                      <!-- Filled dynamically -->
+                    </tbody>
+                  </table>
+                </div>
+
+                <div id="no-pending-registrations" class="empty-state hidden">
+                  <i class="fa-solid fa-face-smile"></i>
+                  <p>All pending registrations have been processed!</p>
+                </div>
+              </div>
+
+              <!-- Processed History Table -->
+              <div id="processed-reg-section" class="hidden">
+                <div class="table-responsive" id="processed-reg-table-wrapper">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Applicant</th>
+                        <th>Department</th>
+                        <th>Status</th>
+                        <th>Reason</th>
+                      </tr>
+                    </thead>
+                    <tbody id="processed-reg-list-body">
+                      <!-- Filled dynamically -->
+                    </tbody>
+                  </table>
+                </div>
+
+                <div id="no-processed-registrations" class="empty-state hidden">
+                  <i class="fa-solid fa-folder-open"></i>
+                  <p>No processed applications yet.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Document Details Modal Structure (Embedded for quick view) -->
+            <div id="doc-inspection-modal" class="modal hidden">
+              <div class="modal-content glass-card">
+                <div class="modal-header">
+                  <h3>Document Identification Verification</h3>
+                  <button class="close-btn" onclick="closeDocInspection()">&times;</button>
+                </div>
+                <div class="modal-body">
+                  <div class="applicant-profile-card">
+                    <img id="modal-selfie" src="" class="profile-pic-large" alt="Live Capture Profile">
+                    <div>
+                      <h4 id="modal-name">Applicant Name</h4>
+                      <p>Email: <span id="modal-email">-</span> | Phone: <span id="modal-phone">-</span></p>
+                      <p>DOB: <span id="modal-dob">-</span> | Guardian: <span id="modal-guardian">-</span></p>
+                      <p>Department: <span id="modal-dept">-</span> | Designation: <span id="modal-desig">-</span></p>
+                      <p>Executive Code: <strong id="modal-code">-</strong> | Work Mode: <span id="modal-mode">-</span>
+                      </p>
+                    </div>
+                  </div>
+
+                  <hr class="divider">
+
+                  <div class="doc-viewer-grid">
+                    <div class="doc-selector-sidebar">
+                      <button class="doc-tab-btn active" onclick="showDocumentTab('aadhaar')">Applicant Aadhaar</button>
+                      <button class="doc-tab-btn" onclick="showDocumentTab('class10')">Class 10th Marksheet</button>
+                      <button class="doc-tab-btn" onclick="showDocumentTab('class12')">Class 12th Marksheet</button>
+                      <button class="doc-tab-btn" onclick="showDocumentTab('grad')">Graduation Marksheet</button>
+                      <button class="doc-tab-btn" onclick="showDocumentTab('father')">Father Aadhaar</button>
+                      <button class="doc-tab-btn" onclick="showDocumentTab('mother')">Mother Aadhaar</button>
+                    </div>
+
+                    <div class="doc-preview-panel">
+                      <div class="doc-preview-wrapper" id="document-preview-container">
+                        <!-- Loaded dynamically -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="modal-footer" style="flex-direction: column; gap: 12px;">
+                  <!-- Rejection Reason Input -->
+                  <div class="rejection-input-wrapper hidden" id="rejection-reason-wrapper" style="width:100%;">
+                    <textarea id="rejection-reason" placeholder="Enter reason for rejection..." style="width:100%;"></textarea>
+                  </div>
+                  <div style="display:flex; gap:12px; justify-content:flex-end; width:100%;">
+                    <input type="hidden" id="modal-app-id">
+                    <button class="btn btn-danger" id="btn-reject-app" onclick="toggleRejectionReason()"><i
+                        class="fa-solid fa-circle-xmark"></i> Reject Application</button>
+                    <button class="btn btn-success" onclick="processApplication(true)"><i
+                        class="fa-solid fa-circle-check"></i> Approve Application</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- TAB 3: EMPLOYEE DATABASE & TARGET MANAGEMENT -->
+          <div id="admin-tab-employees" class="admin-tab-content">
+            <div class="card glass-card">
+              <div class="header-action-row">
+                <div>
+                  <h2>Employee Directory</h2>
+                  <p class="subtitle">Onboard new personnel, adjust security roles, and assign monthly target goals.</p>
+                </div>
+                <button class="btn btn-primary" onclick="openEmployeeModal()"><i class="fa-solid fa-user-plus"></i>
+                  Onboard New Employee</button>
+              </div>
+
+              <!-- Filter Tabs -->
+              <div class="filter-tabs mt-3">
+                <button class="filter-tab active" id="emp-filter-all" onclick="filterEmployees('all')">All</button>
+                <button class="filter-tab" id="emp-filter-active" onclick="filterEmployees('active')"><i class="fa-solid fa-circle" style="color:#10B981;font-size:0.5rem;"></i> Active</button>
+                <button class="filter-tab" id="emp-filter-deactivated" onclick="filterEmployees('deactivated')"><i class="fa-solid fa-circle" style="color:#EF4444;font-size:0.5rem;"></i> Deactivated</button>
+              </div>
+
+              <!-- Employee list with targets and roles -->
+              <div class="table-responsive mt-3">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Employee Details</th>
+                      <th>Department & Code</th>
+                      <th>Security Role</th>
+                      <th>Target Progress</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-employee-list-body">
+                    <!-- Filled dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Employee Onboarding/Editing Modal -->
+            <div id="employee-editor-modal" class="modal hidden">
+              <div class="modal-content glass-card form-width-medium">
+                <div class="modal-header">
+                  <h3 id="employee-editor-title">Add/Edit Employee</h3>
+                  <button class="close-btn" onclick="closeEmployeeModal()">&times;</button>
+                </div>
+                <form id="employee-editor-form" onsubmit="saveEmployee(event)">
+                  <input type="hidden" id="editor-employee-uid">
+                  <div class="modal-body">
+                    <div class="grid-2">
+                      <div class="input-group">
+                        <label for="editor-name">Full Name <span class="required">*</span></label>
+                        <input type="text" id="editor-name" required placeholder="Employee's name">
+                      </div>
+                      <div class="input-group">
+                        <label for="editor-email">Email <span class="required">*</span></label>
+                        <input type="email" id="editor-email" required placeholder="name@company.com">
+                      </div>
+                      <div class="input-group">
+                        <label for="editor-mobile">Mobile Number <span class="required">*</span></label>
+                        <input type="tel" id="editor-mobile" required pattern="[0-9]{10}" placeholder="10-digit number">
+                      </div>
+                      <div class="input-group">
+                        <label for="editor-dept">Department <span class="required">*</span></label>
+                        <select id="editor-dept" required>
+                          <option value="Sales">Sales & Admissions</option>
+                          <option value="Tech">Technology & Development</option>
+                          <option value="Operations">Operations</option>
+                          <option value="HR">Human Resources</option>
+                          <option value="Marketing">Marketing</option>
+                        </select>
+                      </div>
+                      <div class="input-group">
+                        <label for="editor-desig">Designation <span class="required">*</span></label>
+                        <input type="text" id="editor-desig" required placeholder="e.g. Sales Specialist">
+                      </div>
+                      <div class="input-group">
+                        <label for="editor-code">Executive Code <span class="required">*</span></label>
+                        <input type="text" id="editor-code" required placeholder="e.g. AVX-105"
+                          pattern="[A-Za-z0-9-]{3,10}">
+                      </div>
+                      <div class="input-group">
+                        <label for="editor-workmode">Work Mode <span class="required">*</span></label>
+                        <select id="editor-workmode" required>
+                          <option value="Office">Office</option>
+                          <option value="WFH">WFH</option>
+                          <option value="Hybrid">Hybrid</option>
+                        </select>
+                      </div>
+                      <div class="input-group">
+                        <label for="editor-role">Security Role Management <span class="required">*</span></label>
+                        <select id="editor-role" required>
+                          <option value="Executive">Executive</option>
+                          <option value="Senior Executive">Senior Executive</option>
+                          <option value="Manager">Manager</option>
+                          <option value="Admin">System Administrator</option>
+                        </select>
+                      </div>
+                      <div class="input-group">
+                        <label for="editor-targets">Assigned Target Goal <span class="required">*</span></label>
+                        <input type="number" id="editor-targets" required min="1" max="1000" placeholder="e.g. 30">
+                      </div>
+                      <div class="input-group">
+                        <label for="editor-password">Password <span id="editor-pass-req"
+                            class="required">*</span></label>
+                        <input type="password" id="editor-password" placeholder="Leave empty to retain old password">
+                      </div>
+                    </div>
+                  </div>
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeEmployeeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- TAB 4: AWARDS & RECOGNITION -->
+          <div id="admin-tab-awards" class="admin-tab-content">
+            <div class="card glass-card">
+              <h2><i class="fa-solid fa-trophy" style="color:var(--text-gold);"></i> Awards & Recognition</h2>
+              <p class="subtitle">Monthly performance awards — Employee of the Month, King & Queen of Conversion.</p>
+
+              <!-- Awards Cards -->
+              <div class="awards-grid" id="awards-cards-container">
+                <!-- Filled dynamically by JS -->
+              </div>
+
+              <!-- Send Congratulation Email Button -->
+              <div class="mt-4" style="text-align:center;">
+                <button class="btn btn-primary btn-lg" id="btn-send-congrats" onclick="openCongratsEmailPreview()">
+                  <i class="fa-solid fa-envelope"></i> Send Congratulation Emails
+                </button>
+                <p class="help-text mt-2">Generates and sends congratulation emails to all monthly award winners.</p>
+              </div>
+            </div>
+
+            <!-- Email Preview Modal -->
+            <div id="email-preview-modal" class="modal hidden">
+              <div class="modal-content glass-card" style="max-width:650px;">
+                <div class="modal-header">
+                  <h3><i class="fa-solid fa-envelope-open-text"></i> Congratulation Email Preview</h3>
+                  <button class="close-btn" onclick="closeEmailPreview()">&times;</button>
+                </div>
+                <div class="modal-body" id="email-preview-body">
+                  <!-- Email preview rendered here -->
+                </div>
+                <div class="modal-footer">
+                  <button class="btn btn-secondary" onclick="closeEmailPreview()">Close</button>
+                  <button class="btn btn-primary" onclick="sendCongratsEmails()">
+                    <i class="fa-solid fa-paper-plane"></i> Send Emails Now
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 5: RAZORPAY PAYMENT SIMULATOR -->
+          <div id="admin-tab-payments" class="admin-tab-content">
+            <div class="card glass-card">
+              <h2>Razorpay Student Payment Gateway</h2>
+              <p class="subtitle">Simulate external student checkouts. When payments succeed, they credit matching
+                Employee Codes instantly.</p>
+
+              <div class="payment-simulator-layout">
+                <div class="payment-mock-device glass-card">
+                  <div class="mock-razorpay-header">
+                    <i class="fa-solid fa-bolt payment-rzp-logo"></i>
+                    <span>razorpay</span>
+                  </div>
+
+                  <div class="mock-rzp-form p-3">
+                    <h4>Course Tuition Fee Checkout</h4>
+                    <p class="help-text">Averixis Solutions Student Billing</p>
+                    <hr class="divider">
+
+                    <form onsubmit="simulateRazorpayPayment(event)">
+                      <div class="input-group">
+                        <label for="rzp-student-name">Student Full Name</label>
+                        <input type="text" id="rzp-student-name" required placeholder="John Doe">
+                      </div>
+
+                      <div class="input-group">
+                        <label for="rzp-course">Course Selected</label>
+                        <select id="rzp-course" required>
+                          <option value="Advanced Full Stack Development">Advanced Full Stack Development - ₹45,000
+                          </option>
+                          <option value="Data Science & Machine Learning">Data Science & Machine Learning - ₹60,000
+                          </option>
+                          <option value="Digital Marketing Intensive">Digital Marketing Intensive - ₹25,000</option>
+                          <option value="Cloud Architect Mastery">Cloud Architect Mastery - ₹50,000</option>
+                        </select>
+                      </div>
+
+                      <div class="input-group">
+                        <label for="rzp-amount">Payment Amount (INR)</label>
+                        <input type="number" id="rzp-amount" required value="45000" min="100">
+                      </div>
+
+                      <div class="input-group">
+                        <label for="rzp-exec-code" class="text-glow">Executive Code (Affiliated Representative)</label>
+                        <input type="text" id="rzp-exec-code" required placeholder="e.g. AVX-101" class="glow-field">
+                        <p class="help-text">Credits the referring employee with +1 Achieved Target and updates company
+                          earnings.</p>
+                      </div>
+
+                      <button type="submit" class="btn btn-payment-rzp btn-block mt-3">
+                        <i class="fa-solid fa-shield-halved"></i> Pay Securely with Razorpay
+                      </button>
+                    </form>
+                  </div>
+                </div>
+
+                <div class="recent-payments-ledger glass-card p-3">
+                  <h3>Real-time Payments Stream</h3>
+                  <p class="help-text">Live tracking logs of transactions received by the system.</p>
+
+                  <div class="payment-logs-stream" id="recent-payments-logs">
+                    <!-- Loaded dynamically -->
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <p>&copy; 2026 Averixis Solutions Private Limited. All rights reserved.</p>
+      <div class="footer-links">
+        <a href="#landing-view" onclick="showView('landing-view')">Home</a>
+        <span>|</span>
+        <a href="#register-view" onclick="showView('register-view')">Registration Portal</a>
+        <span>|</span>
+        <a href="#employee-login-view" onclick="showView('employee-login-view')">Staff Desk</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script containing Portal Logic & Data Models -->
+  <script src="script.js"></script>
+</body>
+
+</html>
